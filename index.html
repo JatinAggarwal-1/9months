@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy 9 Months, Mera Bachaa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3b0a22;--plum:#5e1236;--rose:#d4577a;--blush:#f7c6d0;--gold:#e3b873;--paper:#fff7f1;--ink:#4a1630}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--paper);font-family:'Cormorant Garamond',Georgia,serif;
+background:radial-gradient(ellipse at 50% 0%,#7a1d48 0%,var(--plum) 40%,var(--wine) 100%) fixed;overflow-x:hidden}
+.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+#float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#float span{position:absolute;bottom:-40px;opacity:.5;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* Envelope scene */
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;transition:opacity .9s,visibility .9s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h1{font-size:clamp(2.4rem,9vw,3.8rem);color:var(--blush);text-align:center;line-height:1.1;padding:0 1rem}
+.stage{perspective:900px}
+.env{position:relative;width:min(86vw,360px);aspect-ratio:3/2;background:#b8405f;border-radius:6px;cursor:pointer;box-shadow:0 25px 50px rgba(0,0,0,.5);animation:bob 3s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.paper{position:absolute;left:6%;right:6%;top:6%;height:88%;background:var(--paper);border-radius:4px;z-index:1;transition:transform .9s .55s;padding:14% 10%;color:var(--ink);text-align:center;font-size:1.15rem;font-style:italic}
+.env.open .paper{transform:translateY(-62%)}
+.front{position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,#cc5073,#a93556);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border-radius:6px}
+.flap{position:absolute;top:0;left:0;right:0;height:55%;z-index:3;background:#d86584;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;z-index:4;left:50%;top:44%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#ff8fa9,#b3173f);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.4);transition:opacity .3s}
+.env.open .seal{opacity:0}
+.hint{color:var(--gold);font-size:1.2rem;letter-spacing:.04em;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+/* Letter page */
+main{position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 1.2s .3s}
+main.show{opacity:1;visibility:visible}
+.hero{text-align:center;padding:4rem 1rem 2rem}
+.hero .script{font-size:clamp(3rem,13vw,5.5rem);color:var(--blush);line-height:1.05}
+.hero p{color:var(--gold);font-size:1.25rem;margin-top:.6rem}
+.letter{max-width:680px;margin:1.5rem auto 3rem;background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(1.6rem,6vw,3.2rem);
+box-shadow:0 20px 60px rgba(0,0,0,.45);border-top:6px solid var(--rose);font-size:1.28rem;line-height:1.75}
+.letter p{margin-bottom:1.2rem}
+.letter .script{font-size:2rem;color:var(--rose)}
+.letter .end{font-weight:600;text-align:center;font-size:1.35rem;margin-top:2rem}
+.sign{text-align:right}
+.sign .script{font-size:2.3rem}
+
+/* Game */
+.game{max-width:560px;margin:0 auto;padding:1rem 1rem 4rem;text-align:center}
+.game h2{font-size:clamp(2.4rem,9vw,3.4rem);color:var(--blush);font-weight:400}
+.game p.sub{color:var(--gold);font-size:1.15rem;margin:.3rem 0 1rem}
+.wrap{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--rose);background:linear-gradient(#4d1030,#2a0617);touch-action:none}
+canvas{display:block;width:100%;height:420px;touch-action:none}
+.hud{display:flex;justify-content:space-between;font-size:1.3rem;padding:.6rem .2rem;color:var(--blush)}
+.ov{position:absolute;inset:0;background:rgba(42,6,23,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;font-size:1.3rem}
+.ov.hide{display:none}
+.ov .script{font-size:2.6rem;color:var(--blush)}
+button{font:inherit;font-size:1.25rem;color:#fff;background:linear-gradient(135deg,#e5688a,#b8305a);border:0;border-radius:999px;padding:.7rem 2rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,.env:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.8rem 0 1rem}
+.tabs button{padding:.5rem 1rem;font-size:1.05rem;background:rgba(255,255,255,.1);box-shadow:none;border:1px solid var(--rose)}
+.tabs button.on{background:var(--rose)}
+.pane{display:none}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0}
+.card{aspect-ratio:1;font-size:2rem;padding:0;border-radius:12px;background:linear-gradient(135deg,#e5688a,#8f2148)}
+.card.f{background:var(--paper)}
+.big{font-size:1.5rem;color:var(--blush);margin:.4rem 0 1rem}
+.opt{display:block;width:100%;margin:.5rem 0;background:rgba(255,255,255,.1);border:1px solid var(--rose);box-shadow:none;border-radius:14px;font-size:1.2rem}
+.opt.ok{background:#2f8f5b}.opt.no{background:#a13030}
+.scr{position:relative;height:220px;border-radius:14px;overflow:hidden;background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:1rem;font-size:1.35rem;line-height:1.5;border:2px solid var(--gold)}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .8s}
+footer{text-align:center;color:var(--gold);padding:0 1rem 3rem;font-size:1.2rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="float" aria-hidden="true"></div>
+
+<section id="intro">
+  <h1 class="script">For you, mera bachaa</h1>
+  <div class="stage">
+    <div class="env" id="env" tabindex="0" role="button" aria-label="Open the envelope">
+      <div class="paper">Happy 9 Months ❤️</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">❤️</div>
+    </div>
+  </div>
+  <p class="hint">Tap the envelope to open</p>
+</section>
+
+<main id="main">
+  <div class="hero">
+    <div class="script">Happy 9 Months</div>
+    <p>a little letter, just for you ❤️</p>
+  </div>
+
+  <article class="letter">
+    <p><strong>Happy 9 Months, Mera Bachaa! ❤️</strong></p>
+    <p>My love,</p>
+    <p>I honestly don't know where to begin because there is so much I want to tell you. Nine months. Nine beautiful months of having you in my life, loving you, annoying you, teasing you, making memories with you and experiencing a kind of happiness that I never want to lose. Sometimes I still feel like I'm living in a dream. It's crazy how someone can become such an important part of your everyday life, how one person can become your favourite notification, your favourite thought and the person you look forward to seeing every single day. And for me, that person is you, mera bachaa.</p>
+    <p>I want you to know that I love everything about us. I love our random conversations, our silly fights, our laughter, our little moments, our walks, our thumb fights, our teasing and even those moments when we irritate each other. I love the way we are together, without having to pretend to be someone else. I love seeing your childish side, your smile, your expressions, your little reactions and the way you make even the most ordinary moments feel special. You have become such a beautiful part of my life, and I genuinely cannot imagine these past nine months without you.</p>
+    <p>And baby, there's something else I want you to know. I don't just love you emotionally; I crave your closeness too. I love holding your hand, pulling you closer, hugging you tightly, resting my forehead against yours and looking into your eyes. I love those little moments when we're close enough to forget everything happening around us. I love kissing your forehead, your cheeks and your lips. I love the warmth of your hugs, the comfort of being in your arms and the feeling of having you so close to me. Sometimes I just want to hold you a little longer, kiss you a little more and forget that we have to eventually say goodbye and go our separate ways.</p>
+    <p>I want to experience all those little intimate moments with you, too. The soft kisses, the lingering hugs, the playful touches, the moments when we look at each other and smile without saying anything. I want to be close to you, to make you feel desired, loved and beautiful. I want our physical intimacy to be something we both enjoy, something built on trust, comfort and mutual desire. Never something you feel pressured into. Your comfort will always matter to me. I want you to feel safe enough to tell me what you like, what you don't and what you want. I want us to explore that side of our relationship together, at our own pace, making sure that every moment feels right for both of us.</p>
+    <p>But more than anything, I want to be the person you can come to when things aren't okay. I want to listen to you, understand you, hold you when you need comfort and remind you that you don't have to deal with everything alone. You don't have to be perfect around me. You don't have to hide your insecurities, your emotions or your vulnerable side. I want all of you, not just the happy version of you. I want to love you on your difficult days just as much as I love you on your happiest ones.</p>
+    <p>I know I'm still learning. I know I make mistakes, sometimes act childish and occasionally say things without thinking. But one thing I genuinely want is to keep becoming a better partner for you. I want to understand you better, communicate better and never make you feel that your feelings don't matter. I don't want you to question whether you're enough for me. You are. You have always been enough. I don't need someone different, someone better or someone else. I want you, with all your little habits, imperfections, moods and everything that makes you who you are.</p>
+    <p>Thank you for trusting me, choosing me, caring for me and letting me be a part of your world. Thank you for all the love you give me, even in the smallest ways. Thank you for making me smile, for being my favourite person to annoy and for making me feel loved in ways I cannot always explain.</p>
+    <p>Nine months down, and I still want the same things: more dates, more random walks, more pictures, more hugs, more kisses, more laughter, more adventures, more late-night conversations and countless mornings where I get to see your face. I want to celebrate more months with you, create more memories and experience all the beautiful little things life has waiting for us.</p>
+    <p>And lastly, mera bachaa, if there's one thing I want you to remember, it's that you are loved. Not just when you're smiling, not just when everything is perfect, but on every ordinary and difficult day too. I want to keep choosing you, appreciating you and reminding you how special you are to me.</p>
+    <p class="end">Happy 9 months, my love. Here's to us, to our little world, to our love and to all the beautiful moments still waiting for us.</p>
+    <p class="sign">I love you endlessly, mera bachaa. ❤️🫂💋<br><span class="script">Forever your boy.</span></p>
+  </article>
+
+  <section class="game">
+    <h2 class="script">One more thing…</h2>
+    <p class="sub">Pick a game to play 💕</p>
+    <div class="tabs"><button class="on">💖 Catch</button><button>🃏 Match</button><button>💌 Quiz</button><button>🎟️ Scratch</button></div>
+    <div class="pane on">
+    <p class="sub">Catch 9 hearts, one for every month. Dodge the broken ones 💔</p>
+    <div class="hud"><span>Hearts: <b id="score">0</b> / 9</span><span id="lives">💖💖💖</span></div>
+    <div class="wrap">
+      <canvas id="c" height="420"></canvas>
+      <div class="ov" id="ov">
+        <div class="script" id="ovT">Catch the Hearts</div>
+        <div id="ovP">Drag or move to slide the basket.</div>
+        <button id="go">Start</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="pane">
+      <p class="sub">Flip the cards and find all 8 matching pairs.</p>
+      <div class="hud"><span id="mm">Moves: 0</span></div>
+      <div class="grid" id="mg"></div>
+      <button id="mr">Shuffle again</button>
+    </div>
+
+    <div class="pane">
+      <p class="sub">How well do you know us?</p>
+      <div id="qb"></div>
+    </div>
+
+    <div class="pane">
+      <p class="sub">A little surprise is hiding here. Scratch it with your finger!</p>
+      <div class="scr"><div>🎟️ <b>Love Coupon</b><br>Valid forever: 1 long hug, 1 forehead kiss and 1 date of your choice 💋</div><canvas id="sk"></canvas></div>
+    </div>
+  </section>
+
+  <footer>Made with love, for you. ❤️</footer>
+</main>
+
+<script>
+// Floating background hearts
+const fl=document.getElementById('float'),em=['❤️','💖','💕','🌹','✨'];
+setInterval(()=>{const s=document.createElement('span');s.textContent=em[Math.random()*em.length|0];
+s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*22)+'px';
+s.style.animationDuration=(7+Math.random()*7)+'s';fl.appendChild(s);setTimeout(()=>s.remove(),14500)},650);
+
+// Envelope
+const env=document.getElementById('env');
+function openEnv(){if(env.classList.contains('open'))return;env.classList.add('open');
+setTimeout(()=>{document.getElementById('intro').classList.add('gone');document.getElementById('main').classList.add('show');scrollTo(0,0)},2100)}
+env.addEventListener('click',openEnv);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+
+// Game
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),ov=document.getElementById('ov');
+const sc=document.getElementById('score'),lv=document.getElementById('lives');
+let W,H=420,px,items,score,lives,run,last,spawn;
+function size(){W=cv.width=cv.clientWidth;cv.height=H;if(px===undefined)px=W/2}
+size();addEventListener('resize',size);
+function move(e){const r=cv.getBoundingClientRect();px=Math.max(30,Math.min(W-30,(e.clientX-r.left)*(W/r.width)))}
+cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+addEventListener('keydown',e=>{if(!run)return;if(e.key==='ArrowLeft')px=Math.max(30,px-30);if(e.key==='ArrowRight')px=Math.min(W-30,px+30)});
+function start(){items=[];score=0;lives=3;spawn=0;run=true;last=performance.now();ov.classList.add('hide');hud();requestAnimationFrame(loop)}
+function hud(){sc.textContent=score;lv.textContent='💖'.repeat(lives)+'🖤'.repeat(3-lives)}
+function end(win){run=false;ov.classList.remove('hide');
+document.getElementById('ovT').textContent=win?'You caught all 9! 💖':'Oh no, try again!';
+document.getElementById('ovP').textContent=win?'Nine months, nine hearts, and you still caught every one. You win me, forever. Now come here for a hug. 🫂💋':'The broken hearts got you. Give it one more go!';
+document.getElementById('go').textContent=win?'Play again':'Try again'}
+function loop(t){if(!run)return;const dt=Math.min(40,t-last);last=t;spawn-=dt;
+if(spawn<=0){spawn=650+Math.random()*350;items.push({x:30+Math.random()*(W-60),y:-30,v:.14+Math.random()*.1+score*.012,bad:Math.random()<.25})}
+ctx.clearRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
+ctx.font='46px serif';ctx.fillText('🧺',px,H-34);
+ctx.font='32px serif';
+for(const i of items){i.y+=i.v*dt;ctx.fillText(i.bad?'💔':'💖',i.x,i.y);
+if(!i.done&&i.y>H-70&&i.y<H-14&&Math.abs(i.x-px)<38){i.done=true;
+if(i.bad){lives--}else{score++}hud();
+if(score>=9)return end(true);if(lives<=0)return end(false)}}
+items=items.filter(i=>!i.done&&i.y<H+30);requestAnimationFrame(loop)}
+document.getElementById('go').addEventListener('click',start);
+
+// Tabs
+const tabs=[...document.querySelectorAll('.tabs button')],panes=[...document.querySelectorAll('.pane')];
+tabs.forEach((t,n)=>t.onclick=()=>{run=false;tabs.forEach((x,i)=>x.classList.toggle('on',i==n));panes.forEach((p,i)=>p.classList.toggle('on',i==n));
+if(n==0){size();ov.classList.remove('hide');document.getElementById('go').textContent='Start'}
+if(n==3)scratchInit()});
+
+// Memory match
+const mg=document.getElementById('mg'),mm=document.getElementById('mm');let ma,moves,lock,pairs;
+function memInit(){const e=['💖','🌹','💋','🧸','🍫','🌙','🫂','🎀'];const d=[...e,...e].sort(()=>Math.random()-.5);
+mg.innerHTML='';moves=0;pairs=0;ma=null;lock=false;mm.textContent='Moves: 0';
+d.forEach(x=>{const c=document.createElement('button');c.className='card';c.textContent='❔';c.onclick=()=>flip(c,x);mg.appendChild(c)})}
+function flip(c,x){if(lock||c===ma||c.classList.contains('f'))return;c.textContent=x;c.classList.add('f');
+if(!ma){ma=c;c.x=x;return}
+moves++;mm.textContent='Moves: '+moves;
+if(ma.x===x){ma=null;if(++pairs==8)mm.textContent='All 8 matched in '+moves+' moves! 💖'}
+else{lock=true;const p=ma;ma=null;setTimeout(()=>{[p,c].forEach(k=>{k.textContent='❔';k.classList.remove('f')});lock=false},800)}}
+document.getElementById('mr').onclick=memInit;memInit();
+
+// Quiz (edit these questions: [question, [options], index of right answer])
+const Q=[['What does he call you?',['Mera bachaa','Boss','Madam ji','Chotu'],0],
+['How many months are we celebrating?',['7','8','9','12'],2],
+['What kind of fights do we have?',['Pillow fights','Thumb fights','Sword fights','Dance fights'],1],
+['Who is your favourite notification?',['Instagram','Swiggy','Him 😌','Bank alerts'],2],
+['Who is his favourite person to annoy?',['His brother','You','His teacher','The neighbour'],1],
+['What does he want to keep doing?',['Choosing you','Skipping dates','Sleeping all day','Ignoring texts'],0]];
+let qi=0,qs=0;const qb=document.getElementById('qb');
+function qShow(){if(qi>=Q.length){qb.innerHTML='<p class="big">You scored '+qs+' / '+Q.length+' 💖</p><p>'+(qs==Q.length?'Perfect! You know us by heart.':'So close! Anyway, he loves you endlessly.')+'</p><br><button id="qr">Play again</button>';document.getElementById('qr').onclick=()=>{qi=qs=0;qShow()};return}
+const q=Q[qi];qb.innerHTML='<p class="big">'+q[0]+'</p>';
+q[1].forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=()=>{[...qb.querySelectorAll('.opt')].forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok')});if(i==q[2])qs++;else b.classList.add('no');setTimeout(()=>{qi++;qShow()},1100)};qb.appendChild(b)})}
+qShow();
+
+// Scratch card
+const sk=document.getElementById('sk');let down=false;
+function scratchInit(){const w=sk.parentNode.clientWidth,h=sk.parentNode.clientHeight;sk.width=w;sk.height=h;sk.style.opacity=1;sk.style.pointerEvents='auto';
+const g=sk.getContext('2d');g.globalCompositeOperation='source-over';const gr=g.createLinearGradient(0,0,w,h);
+gr.addColorStop(0,'#f1d08f');gr.addColorStop(.5,'#c9953f');gr.addColorStop(1,'#f1d08f');g.fillStyle=gr;g.fillRect(0,0,w,h);
+g.fillStyle='#6b4310';g.font='28px Cormorant Garamond,serif';g.textAlign='center';g.fillText('Scratch here 💖',w/2,h/2+8)}
+function dig(e){const r=sk.getBoundingClientRect(),g=sk.getContext('2d');g.globalCompositeOperation='destination-out';g.beginPath();g.arc(e.clientX-r.left,e.clientY-r.top,24,0,7);g.fill()}
+sk.addEventListener('pointerdown',e=>{down=true;dig(e)});
+sk.addEventListener('pointermove',e=>{if(down)dig(e)});
+addEventListener('pointerup',()=>{if(!down)return;down=false;
+const d=sk.getContext('2d').getImageData(0,0,sk.width,sk.height).data;let n=0,t=0;
+for(let i=3;i<d.length;i+=160){t++;if(d[i]<128)n++}
+if(n/t>.45){sk.style.opacity=0;sk.style.pointerEvents='none'}});
+</script>
+</body>
+</html>
